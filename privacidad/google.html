@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gota: privacidad con Google</title>
+<meta name="description" content="Política de privacidad de Gota: la bóveda de claves cifrada en Google Drive y traer las claves de Google.">
+<style>
+  :root { color-scheme: light dark; --fondo: #f5f5f7; --tarjeta: #ffffff; --texto: #1d1d1f; --nota: #56606b;
+    --linea: #d2d2d7; --acento: #0a6fb0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #000000; --tarjeta: #1c1c1e; --texto: #f5f5f7; --nota: #a1a1a6; --linea: #38383a; --acento: #26b0ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 12px 0 20px; border-bottom: 1px solid var(--linea); }
+  nav a { color: var(--acento); text-decoration: none; }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; }
+  article { background: var(--tarjeta); border-radius: 14px; padding: 4px 22px 18px; margin-top: 24px; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 18px 0 4px; }
+  h2 { font-size: 1.05rem; margin: 22px 0 6px; }
+  p, ul { margin: 6px 0; }
+  ul { padding-left: 1.2em; }
+  li { margin: 4px 0; }
+  .fecha { color: var(--nota); font-size: 0.9rem; margin-top: 0; }
+  code { font-size: 0.92em; }
+  :lang(ko) { word-break: keep-all; }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Idioma / Language">
+  <a href="#es" hreflang="es">Español</a>
+  <a href="#en" hreflang="en">English</a>
+  <a href="#de" hreflang="de">Deutsch</a>
+  <a href="#fr" hreflang="fr">Français</a>
+  <a href="#pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+  <a href="#ja" hreflang="ja">日本語</a>
+  <a href="#ko" hreflang="ko">한국어</a>
+  <a href="#ru" hreflang="ru">Русский</a>
+  <a href="#zh-Hans" hreflang="zh-Hans">简体中文</a>
+</nav>
+
+<article id="es" lang="es">
+  <h1>Política de privacidad de Gota: tus claves y tu cuenta de Google</h1>
+  <p class="fecha">Última actualización: 1 de diciembre de 2026</p>
+  <p><strong>En pocas palabras.</strong> Conectar tu cuenta de Google es opcional. Si lo haces, Gota guarda en tu Google Drive una copia de tu bóveda de claves, ya cifrada con tu clave maestra. Ni Google, ni quien hace Gota, ni nadie más puede leerla. Entre tu PC y Google no hay servidores de Gota.</p>
+  <h2>Qué datos de Google usa Gota</h2>
+  <ul>
+    <li><strong>Una carpeta oculta de tu Drive</strong> (permiso <code>drive.appdata</code>): Gota crea, lee y actualiza ahí un solo archivo, <code>gota-claves.json</code>. Esa carpeta no aparece entre tus archivos y Gota no puede ver ni tocar nada más de tu Drive.</li>
+    <li><strong>Tu correo</strong> (permisos <code>openid</code> y <code>email</code>): solo para mostrarte en Ajustes con qué cuenta estás conectado. Se guarda en tu PC.</li>
+  </ul>
+  <h2>Qué se sube</h2>
+  <p>Tu bóveda tal como está en tu disco. Va la cabecera de cifrado (la sal, el número de vueltas y la llave de la bóveda envuelta con tu clave maestra). Va también cada elemento cifrado con AES-256-GCM: títulos, sitios, usuarios, claves, notas y códigos de dos pasos. Fuera del cifrado solo van datos técnicos para juntar versiones entre tus equipos: identificadores al azar, contadores de versión y la hora de cada cambio. Tu clave maestra nunca se sube ni se guarda en ningún lado.</p>
+  <h2>Adónde va y dónde se guarda</h2>
+  <p>Va directo de tu PC a Google, por HTTPS, con la API de Google Drive. El acceso que da Google se guarda en el Administrador de credenciales de Windows de tu PC, no en un archivo. Gota no tiene servidores para esto, y quien hace Gota no recibe nada.</p>
+  <h2>Traer tus claves de Google</h2>
+  <p>Gota no lee el Gestor de contraseñas de Google: Google no lo permite. Si pulsas «Traer», Gota abre la página de Google donde tú mismo exportas tus claves. El archivo que descargas se importa a tu bóveda, en tu PC. Después Gota lo sobrescribe y lo borra, porque trae las claves sin cifrar. Ese archivo no se sube a ninguna parte.</p>
+  <h2>Uso limitado</h2>
+  <p>El uso que hace Gota de la información recibida de las API de Google, y su transferencia a cualquier otra app, cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos sus requisitos de uso limitado. Gota usa esos datos solo para guardar y sincronizar tu bóveda. No los usa para publicidad, no los vende, no los comparte con nadie, no los usa para entrenar ni mejorar modelos de inteligencia artificial y ninguna persona los lee.</p>
+  <h2>Lo que no hace</h2>
+  <p>Gota no tiene publicidad ni telemetría. No crea cuentas propias, no guarda tus datos en servidores de Gota y no usa tu cuenta de Google para nada más que lo de arriba.</p>
+  <h2>Cómo quitarlo todo</h2>
+  <ul>
+    <li>En Gota: Ajustes › Claves › <strong>Desconectar</strong>. Así olvida el acceso en esa PC.</li>
+    <li>Para cortar el acceso en todos tus equipos: en <a href="https://myaccount.google.com/connections">tu cuenta de Google › Apps y servicios conectados</a>, quita a Gota.</li>
+    <li>Para borrar la copia de Drive: en Google Drive en la web, entra en Configuración › Administrar apps › Gota › Opciones y elige «Borrar datos ocultos de la app».</li>
+  </ul>
+  <h2>Cambios y contacto</h2>
+  <p>Si esta política cambia, se actualizan esta página y su fecha. Preguntas: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="en" lang="en">
+  <h1>Gota privacy policy: your passwords and your Google account</h1>
+  <p class="fecha">Last updated: December 1, 2026</p>
+  <p><strong>In short.</strong> Connecting your Google account is optional. If you do, Gota keeps a copy of your password vault in your Google Drive, already encrypted with your master password. Neither Google, nor the maker of Gota, nor anyone else can read it. There are no Gota servers between your PC and Google.</p>
+  <h2>What Google data Gota uses</h2>
+  <ul>
+    <li><strong>A hidden folder in your Drive</strong> (<code>drive.appdata</code> permission): Gota creates, reads and updates a single file there, <code>gota-claves.json</code>. That folder does not appear among your files, and Gota cannot see or touch anything else in your Drive.</li>
+    <li><strong>Your email address</strong> (<code>openid</code> and <code>email</code> permissions): only to show you in Settings which account is connected. It is stored on your PC.</li>
+  </ul>
+  <h2>What is uploaded</h2>
+  <p>Your vault exactly as it is on your disk. That includes the encryption header (the salt, the number of rounds and the vault key wrapped with your master password). It also includes every item encrypted with AES-256-GCM: titles, sites, usernames, passwords, notes and two-step codes. Outside the encryption there is only technical data for merging versions between your devices: random identifiers, version counters and the time of each change. Your master password is never uploaded or stored anywhere.</p>
+  <h2>Where it goes and where it is stored</h2>
+  <p>It goes straight from your PC to Google over HTTPS, through the Google Drive API. The access Google grants is stored in Windows Credential Manager on your PC, not in a file. Gota has no servers for this, and the maker of Gota receives nothing.</p>
+  <h2>Bringing your passwords from Google</h2>
+  <p>Gota does not read Google Password Manager: Google does not allow it. If you press “Bring”, Gota opens the Google page where you export your passwords yourself. The file you download is imported into your vault, on your PC. Then Gota overwrites and deletes it, because it contains the passwords unencrypted. That file is never uploaded anywhere.</p>
+  <h2>Limited Use</h2>
+  <p>Gota’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Gota uses that data only to store and sync your vault. It does not use it for advertising, does not sell it, does not share it with anyone, does not use it to train or improve artificial intelligence models, and no person reads it.</p>
+  <h2>What it does not do</h2>
+  <p>Gota has no ads and no telemetry. It does not create accounts of its own, does not keep your data on Gota servers and does not use your Google account for anything beyond the above.</p>
+  <h2>How to remove everything</h2>
+  <ul>
+    <li>In Gota: Settings › Passwords › <strong>Disconnect</strong>. This forgets the access on that PC.</li>
+    <li>To cut access on all your devices: in <a href="https://myaccount.google.com/connections">your Google Account › Connected apps &amp; services</a>, remove Gota.</li>
+    <li>To delete the copy in Drive: in Google Drive on the web, go to Settings › Manage apps › Gota › Options and choose “Delete hidden app data”.</li>
+  </ul>
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, this page and its date are updated. Questions: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="de" lang="de">
+  <h1>Datenschutzerklärung von Gota: deine Passwörter und dein Google-Konto</h1>
+  <p class="fecha">Zuletzt aktualisiert: 1. Dezember 2026</p>
+  <p><strong>Kurz gesagt.</strong> Dein Google-Konto zu verbinden ist freiwillig. Wenn du es tust, legt Gota eine Kopie deines Passwort-Tresors in deinem Google Drive ab, bereits mit deinem Master-Passwort verschlüsselt. Weder Google noch die Macher von Gota noch sonst jemand kann sie lesen. Zwischen deinem PC und Google gibt es keine Gota-Server.</p>
+  <h2>Welche Google-Daten Gota nutzt</h2>
+  <ul>
+    <li><strong>Ein versteckter Ordner in deinem Drive</strong> (Berechtigung <code>drive.appdata</code>): Gota legt dort eine einzige Datei an, <code>gota-claves.json</code>, liest und aktualisiert sie. Der Ordner erscheint nicht bei deinen Dateien, und Gota kann sonst nichts in deinem Drive sehen oder ändern.</li>
+    <li><strong>Deine E-Mail-Adresse</strong> (Berechtigungen <code>openid</code> und <code>email</code>): nur um dir in den Einstellungen zu zeigen, welches Konto verbunden ist. Sie wird auf deinem PC gespeichert.</li>
+  </ul>
+  <h2>Was hochgeladen wird</h2>
+  <p>Dein Tresor genau so, wie er auf deiner Festplatte liegt. Dazu gehört der Verschlüsselungskopf (das Salt, die Anzahl der Runden und der mit deinem Master-Passwort umhüllte Tresorschlüssel). Dazu gehört auch jeder Eintrag, verschlüsselt mit AES-256-GCM: Titel, Websites, Benutzernamen, Passwörter, Notizen und Zwei-Faktor-Codes. Außerhalb der Verschlüsselung gibt es nur technische Daten, um Versionen zwischen deinen Geräten zusammenzuführen: zufällige Kennungen, Versionszähler und die Uhrzeit jeder Änderung. Dein Master-Passwort wird nie hochgeladen und nirgends gespeichert.</p>
+  <h2>Wohin es geht und wo es gespeichert wird</h2>
+  <p>Es geht direkt von deinem PC zu Google, über HTTPS, mit der Google Drive API. Der Zugriff, den Google gewährt, liegt in der Windows-Anmeldeinformationsverwaltung deines PCs, nicht in einer Datei. Gota hat dafür keine Server, und die Macher von Gota erhalten nichts.</p>
+  <h2>Deine Passwörter von Google holen</h2>
+  <p>Gota liest den Google Passwortmanager nicht: Google erlaubt das nicht. Wenn du auf „Holen“ drückst, öffnet Gota die Google-Seite, auf der du deine Passwörter selbst exportierst. Die heruntergeladene Datei wird auf deinem PC in deinen Tresor importiert. Danach überschreibt und löscht Gota sie, weil sie die Passwörter unverschlüsselt enthält. Diese Datei wird nirgendwohin hochgeladen.</p>
+  <h2>Eingeschränkte Nutzung</h2>
+  <p>Die Nutzung von Informationen aus Google-APIs durch Gota und deren Weitergabe an andere Apps entspricht der <a href="https://developers.google.com/terms/api-services-user-data-policy">Nutzerdatenrichtlinie für Google API-Dienste</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung. Gota nutzt diese Daten nur, um deinen Tresor zu speichern und zu synchronisieren. Sie werden nicht für Werbung genutzt, nicht verkauft, mit niemandem geteilt, nicht zum Trainieren oder Verbessern von KI-Modellen verwendet, und kein Mensch liest sie.</p>
+  <h2>Was es nicht tut</h2>
+  <p>Gota hat keine Werbung und keine Telemetrie. Es legt keine eigenen Konten an, speichert deine Daten nicht auf Gota-Servern und nutzt dein Google-Konto für nichts anderes als das oben Beschriebene.</p>
+  <h2>Wie du alles entfernst</h2>
+  <ul>
+    <li>In Gota: Einstellungen › Passwörter › <strong>Trennen</strong>. Damit wird der Zugriff auf diesem PC vergessen.</li>
+    <li>Um den Zugriff auf allen Geräten zu beenden: Entferne Gota unter <a href="https://myaccount.google.com/connections">deinem Google-Konto › Verknüpfte Apps und Dienste</a>.</li>
+    <li>Um die Kopie in Drive zu löschen: Öffne Google Drive im Web, gehe zu Einstellungen › Apps verwalten › Gota › Optionen und wähle „Versteckte App-Daten löschen“.</li>
+  </ul>
+  <h2>Änderungen und Kontakt</h2>
+  <p>Wenn sich diese Erklärung ändert, werden diese Seite und ihr Datum aktualisiert. Fragen: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="fr" lang="fr">
+  <h1>Politique de confidentialité de Gota : vos mots de passe et votre compte Google</h1>
+  <p class="fecha">Dernière mise à jour : 1er décembre 2026</p>
+  <p><strong>En bref.</strong> Connecter votre compte Google est facultatif. Si vous le faites, Gota conserve dans votre Google Drive une copie de votre coffre de mots de passe, déjà chiffrée avec votre mot de passe maître. Ni Google, ni l’éditeur de Gota, ni personne d’autre ne peut la lire. Il n’y a aucun serveur de Gota entre votre PC et Google.</p>
+  <h2>Quelles données Google Gota utilise</h2>
+  <ul>
+    <li><strong>Un dossier caché de votre Drive</strong> (autorisation <code>drive.appdata</code>) : Gota y crée, lit et met à jour un seul fichier, <code>gota-claves.json</code>. Ce dossier n’apparaît pas parmi vos fichiers, et Gota ne peut rien voir ni modifier d’autre dans votre Drive.</li>
+    <li><strong>Votre adresse e-mail</strong> (autorisations <code>openid</code> et <code>email</code>) : uniquement pour vous montrer dans les Paramètres quel compte est connecté. Elle est enregistrée sur votre PC.</li>
+  </ul>
+  <h2>Ce qui est envoyé</h2>
+  <p>Votre coffre tel qu’il est sur votre disque. Il comprend l’en-tête de chiffrement (le sel, le nombre de tours et la clé du coffre enveloppée par votre mot de passe maître). Il comprend aussi chaque élément chiffré en AES-256-GCM : titres, sites, identifiants, mots de passe, notes et codes de validation en deux étapes. Hors chiffrement, il n’y a que des données techniques pour fusionner les versions entre vos appareils : identifiants aléatoires, compteurs de version et heure de chaque modification. Votre mot de passe maître n’est jamais envoyé ni enregistré nulle part.</p>
+  <h2>Où cela va et où c’est conservé</h2>
+  <p>Cela va directement de votre PC à Google, en HTTPS, via l’API Google Drive. L’accès accordé par Google est conservé dans le Gestionnaire d’identification Windows de votre PC, pas dans un fichier. Gota n’a aucun serveur pour cela, et l’éditeur de Gota ne reçoit rien.</p>
+  <h2>Importer vos mots de passe depuis Google</h2>
+  <p>Gota ne lit pas le Gestionnaire de mots de passe de Google : Google ne le permet pas. Si vous appuyez sur « Importer », Gota ouvre la page Google où vous exportez vous-même vos mots de passe. Le fichier téléchargé est importé dans votre coffre, sur votre PC. Gota l’écrase ensuite puis le supprime, car il contient les mots de passe en clair. Ce fichier n’est envoyé nulle part.</p>
+  <h2>Utilisation limitée</h2>
+  <p>L’utilisation par Gota des informations reçues des API Google, et leur transfert vers toute autre application, respectent le <a href="https://developers.google.com/terms/api-services-user-data-policy">Règlement sur les données utilisateur des services d’API Google</a>, y compris les exigences d’utilisation limitée. Gota utilise ces données uniquement pour enregistrer et synchroniser votre coffre. Elles ne servent pas à la publicité, ne sont pas vendues, ne sont partagées avec personne, ne servent pas à entraîner ni à améliorer des modèles d’intelligence artificielle, et personne ne les lit.</p>
+  <h2>Ce que Gota ne fait pas</h2>
+  <p>Gota n’a ni publicité ni télémétrie. Il ne crée pas de compte propre, ne conserve pas vos données sur des serveurs de Gota et n’utilise votre compte Google pour rien d’autre que ce qui est décrit ci-dessus.</p>
+  <h2>Comment tout retirer</h2>
+  <ul>
+    <li>Dans Gota : Paramètres › Mots de passe › <strong>Déconnecter</strong>. L’accès est oublié sur ce PC.</li>
+    <li>Pour couper l’accès sur tous vos appareils : dans <a href="https://myaccount.google.com/connections">votre compte Google › Applications et services associés</a>, retirez Gota.</li>
+    <li>Pour supprimer la copie dans Drive : dans Google Drive sur le Web, allez dans Paramètres › Gérer les applications › Gota › Options et choisissez « Supprimer les données d’application masquées ».</li>
+  </ul>
+  <h2>Modifications et contact</h2>
+  <p>Si cette politique change, cette page et sa date sont mises à jour. Questions : <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="pt-BR" lang="pt-BR">
+  <h1>Política de privacidade do Gota: suas senhas e sua conta do Google</h1>
+  <p class="fecha">Última atualização: 1º de dezembro de 2026</p>
+  <p><strong>Em poucas palavras.</strong> Conectar sua conta do Google é opcional. Se você conectar, o Gota guarda no seu Google Drive uma cópia do seu cofre de senhas, já criptografada com sua senha mestra. Nem o Google, nem quem faz o Gota, nem ninguém mais consegue lê-la. Não há servidores do Gota entre seu PC e o Google.</p>
+  <h2>Quais dados do Google o Gota usa</h2>
+  <ul>
+    <li><strong>Uma pasta oculta do seu Drive</strong> (permissão <code>drive.appdata</code>): o Gota cria, lê e atualiza ali um único arquivo, <code>gota-claves.json</code>. Essa pasta não aparece entre seus arquivos, e o Gota não pode ver nem mexer em mais nada do seu Drive.</li>
+    <li><strong>Seu e-mail</strong> (permissões <code>openid</code> e <code>email</code>): só para mostrar nas Configurações qual conta está conectada. Fica guardado no seu PC.</li>
+  </ul>
+  <h2>O que é enviado</h2>
+  <p>Seu cofre exatamente como está no seu disco. Vai o cabeçalho de criptografia (o sal, o número de rodadas e a chave do cofre envolvida pela sua senha mestra). Vai também cada item criptografado com AES-256-GCM: títulos, sites, usuários, senhas, notas e códigos de verificação em duas etapas. Fora da criptografia vão apenas dados técnicos para juntar versões entre seus dispositivos: identificadores aleatórios, contadores de versão e o horário de cada mudança. Sua senha mestra nunca é enviada nem guardada em lugar nenhum.</p>
+  <h2>Para onde vai e onde fica guardado</h2>
+  <p>Vai direto do seu PC para o Google, por HTTPS, pela API do Google Drive. O acesso que o Google concede fica no Gerenciador de Credenciais do Windows do seu PC, não em um arquivo. O Gota não tem servidores para isso, e quem faz o Gota não recebe nada.</p>
+  <h2>Trazer suas senhas do Google</h2>
+  <p>O Gota não lê o Gerenciador de senhas do Google: o Google não permite. Se você tocar em “Trazer”, o Gota abre a página do Google onde você mesmo exporta suas senhas. O arquivo baixado é importado para o seu cofre, no seu PC. Depois o Gota o sobrescreve e o apaga, porque ele traz as senhas sem criptografia. Esse arquivo não é enviado para lugar nenhum.</p>
+  <h2>Uso limitado</h2>
+  <p>O uso que o Gota faz das informações recebidas das APIs do Google, e a transferência delas para qualquer outro app, seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado. O Gota usa esses dados só para guardar e sincronizar seu cofre. Não os usa para publicidade, não os vende, não os compartilha com ninguém, não os usa para treinar nem melhorar modelos de inteligência artificial, e nenhuma pessoa os lê.</p>
+  <h2>O que ele não faz</h2>
+  <p>O Gota não tem publicidade nem telemetria. Não cria contas próprias, não guarda seus dados em servidores do Gota e não usa sua conta do Google para nada além do descrito acima.</p>
+  <h2>Como remover tudo</h2>
+  <ul>
+    <li>No Gota: Configurações › Senhas › <strong>Desconectar</strong>. Assim ele esquece o acesso nesse PC.</li>
+    <li>Para cortar o acesso em todos os seus dispositivos: em <a href="https://myaccount.google.com/connections">sua Conta do Google › Apps e serviços conectados</a>, remova o Gota.</li>
+    <li>Para apagar a cópia no Drive: no Google Drive na web, abra Configurações › Gerenciar apps › Gota › Opções e escolha “Excluir dados ocultos do app”.</li>
+  </ul>
+  <h2>Mudanças e contato</h2>
+  <p>Se esta política mudar, esta página e a data dela são atualizadas. Dúvidas: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="ja" lang="ja">
+  <h1>Gota のプライバシー ポリシー: パスワードと Google アカウント</h1>
+  <p class="fecha">最終更新日: 2026 年 12 月 1 日</p>
+  <p><strong>要点。</strong>Google アカウントの接続は任意です。接続すると、Gota はパスワード保管庫のコピーを、マスター パスワードで暗号化した状態で Google ドライブに保存します。Google も、Gota の開発者も、ほかの誰も読めません。PC と Google の間に Gota のサーバーはありません。</p>
+  <h2>Gota が使う Google のデータ</h2>
+  <ul>
+    <li><strong>ドライブ内の非表示フォルダー</strong> (<code>drive.appdata</code> 権限): Gota はここに 1 つのファイル <code>gota-claves.json</code> だけを作成、読み取り、更新します。このフォルダーはファイル一覧に表示されず、Gota はドライブのほかの内容を見ることも変更することもできません。</li>
+    <li><strong>メール アドレス</strong> (<code>openid</code> と <code>email</code> 権限): 設定画面で、どのアカウントに接続しているかを表示するためだけに使います。PC に保存されます。</li>
+  </ul>
+  <h2>アップロードされるもの</h2>
+  <p>ディスク上の保管庫そのままです。暗号化ヘッダー (ソルト、反復回数、マスター パスワードで包んだ保管庫キー) が含まれます。AES-256-GCM で暗号化した各項目 (タイトル、サイト、ユーザー名、パスワード、メモ、2 段階認証コード) も含まれます。暗号化の外にあるのは、デバイス間でバージョンを統合するための技術的なデータ (ランダムな識別子、バージョン カウンター、各変更の時刻) だけです。マスター パスワードがアップロードされたり、どこかに保存されたりすることはありません。</p>
+  <h2>送信先と保存場所</h2>
+  <p>PC から Google へ、HTTPS で Google Drive API を通して直接送られます。Google が与えるアクセス権は、ファイルではなく PC の Windows 資格情報マネージャーに保存されます。このための Gota のサーバーはなく、Gota の開発者は何も受け取りません。</p>
+  <h2>Google からパスワードを取り込む</h2>
+  <p>Gota は Google パスワード マネージャーを読みません。Google がそれを許可していないためです。「取り込む」を押すと、Gota は Google のページを開き、そこであなた自身がパスワードをエクスポートします。ダウンロードしたファイルは、PC 上で保管庫に取り込まれます。その後、パスワードが暗号化されずに入っているため、Gota がファイルを上書きして削除します。このファイルがどこかにアップロードされることはありません。</p>
+  <h2>限定的な使用</h2>
+  <p>Gota による Google API から受け取った情報の使用およびほかのアプリへの転送は、限定的な使用の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータに関するポリシー</a>に従います。Gota はこのデータを保管庫の保存と同期にのみ使います。広告には使わず、販売せず、誰とも共有せず、人工知能モデルのトレーニングや改善にも使わず、人が読むこともありません。</p>
+  <h2>しないこと</h2>
+  <p>Gota には広告もテレメトリーもありません。独自のアカウントを作らず、データを Gota のサーバーに保存せず、Google アカウントを上記以外の目的に使いません。</p>
+  <h2>すべてを削除する方法</h2>
+  <ul>
+    <li>Gota で: 設定 › パスワード › <strong>切断</strong>。その PC からアクセス権が消えます。</li>
+    <li>すべてのデバイスでアクセスを止めるには: <a href="https://myaccount.google.com/connections">Google アカウント › 接続されたアプリとサービス</a>で Gota を削除します。</li>
+    <li>ドライブのコピーを削除するには: ウェブ版 Google ドライブで 設定 › アプリの管理 › Gota › オプション を開き、「非表示のアプリデータを削除」を選びます。</li>
+  </ul>
+  <h2>変更と連絡先</h2>
+  <p>このポリシーが変わった場合は、このページと日付を更新します。お問い合わせ: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a></p>
+</article>
+
+<article id="ko" lang="ko">
+  <h1>Gota 개인정보 처리방침: 비밀번호와 Google 계정</h1>
+  <p class="fecha">최종 업데이트: 2026년 12월 1일</p>
+  <p><strong>요약.</strong> Google 계정 연결은 선택 사항입니다. 연결하면 Gota는 비밀번호 보관함의 사본을 마스터 비밀번호로 암호화한 상태로 Google 드라이브에 저장합니다. Google도, Gota 개발자도, 그 누구도 읽을 수 없습니다. PC와 Google 사이에 Gota 서버는 없습니다.</p>
+  <h2>Gota가 사용하는 Google 데이터</h2>
+  <ul>
+    <li><strong>드라이브의 숨김 폴더</strong>(<code>drive.appdata</code> 권한): Gota는 이곳에 파일 하나, <code>gota-claves.json</code>만 만들고 읽고 업데이트합니다. 이 폴더는 내 파일 목록에 나타나지 않으며, Gota는 드라이브의 다른 어떤 것도 보거나 건드릴 수 없습니다.</li>
+    <li><strong>이메일 주소</strong>(<code>openid</code>, <code>email</code> 권한): 설정에서 어떤 계정이 연결되어 있는지 보여 주는 데만 씁니다. PC에 저장됩니다.</li>
+  </ul>
+  <h2>업로드되는 것</h2>
+  <p>디스크에 있는 그대로의 보관함입니다. 암호화 헤더(솔트, 반복 횟수, 마스터 비밀번호로 감싼 보관함 키)가 포함됩니다. AES-256-GCM으로 암호화한 각 항목(제목, 사이트, 사용자 이름, 비밀번호, 메모, 2단계 인증 코드)도 포함됩니다. 암호화 밖에는 기기 간 버전을 합치기 위한 기술 데이터(무작위 식별자, 버전 카운터, 각 변경 시각)만 있습니다. 마스터 비밀번호는 업로드되거나 어디에도 저장되지 않습니다.</p>
+  <h2>전송 위치와 저장 위치</h2>
+  <p>PC에서 Google로, HTTPS를 통해 Google Drive API로 바로 전송됩니다. Google이 주는 접근 권한은 파일이 아니라 PC의 Windows 자격 증명 관리자에 저장됩니다. Gota에는 이를 위한 서버가 없으며, Gota 개발자는 아무것도 받지 않습니다.</p>
+  <h2>Google에서 비밀번호 가져오기</h2>
+  <p>Gota는 Google 비밀번호 관리자를 읽지 않습니다. Google이 허용하지 않기 때문입니다. "가져오기"를 누르면 Gota가 Google 페이지를 열고, 거기서 직접 비밀번호를 내보냅니다. 내려받은 파일은 PC에서 보관함으로 가져옵니다. 그 파일에는 비밀번호가 암호화되지 않은 채 들어 있으므로, 이후 Gota가 덮어쓴 뒤 삭제합니다. 이 파일은 어디에도 업로드되지 않습니다.</p>
+  <h2>제한적 사용</h2>
+  <p>Gota가 Google API에서 받은 정보를 사용하고 다른 앱으로 전송하는 것은 제한적 사용 요구사항을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 따릅니다. Gota는 이 데이터를 보관함을 저장하고 동기화하는 데만 사용합니다. 광고에 쓰지 않고, 판매하지 않고, 누구와도 공유하지 않으며, 인공지능 모델을 학습시키거나 개선하는 데 쓰지 않고, 어떤 사람도 읽지 않습니다.</p>
+  <h2>하지 않는 것</h2>
+  <p>Gota에는 광고도 원격 분석도 없습니다. 자체 계정을 만들지 않고, 데이터를 Gota 서버에 보관하지 않으며, Google 계정을 위의 목적 외에는 사용하지 않습니다.</p>
+  <h2>모두 삭제하는 방법</h2>
+  <ul>
+    <li>Gota에서: 설정 › 비밀번호 › <strong>연결 끊기</strong>. 그 PC에서 접근 권한을 잊습니다.</li>
+    <li>모든 기기에서 접근을 끊으려면: <a href="https://myaccount.google.com/connections">Google 계정 › 연결된 앱 및 서비스</a>에서 Gota를 삭제하세요.</li>
+    <li>드라이브의 사본을 삭제하려면: 웹의 Google 드라이브에서 설정 › 앱 관리 › Gota › 옵션으로 가서 "숨겨진 앱 데이터 삭제"를 선택하세요.</li>
+  </ul>
+  <h2>변경 및 연락처</h2>
+  <p>이 방침이 바뀌면 이 페이지와 날짜를 업데이트합니다. 문의: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a></p>
+</article>
+
+<article id="ru" lang="ru">
+  <h1>Политика конфиденциальности Gota: ваши пароли и аккаунт Google</h1>
+  <p class="fecha">Последнее обновление: 1 декабря 2026 г.</p>
+  <p><strong>Коротко.</strong> Подключать аккаунт Google не обязательно. Если вы его подключите, Gota будет хранить на вашем Google Диске копию хранилища паролей, уже зашифрованную мастер-паролем. Её не может прочитать ни Google, ни разработчик Gota, ни кто-либо ещё. Между вашим ПК и Google нет серверов Gota.</p>
+  <h2>Какие данные Google использует Gota</h2>
+  <ul>
+    <li><strong>Скрытая папка на вашем Диске</strong> (разрешение <code>drive.appdata</code>): Gota создаёт, читает и обновляет там один файл, <code>gota-claves.json</code>. Эта папка не видна среди ваших файлов, и Gota не может ни видеть, ни менять ничего другого на вашем Диске.</li>
+    <li><strong>Ваш адрес электронной почты</strong> (разрешения <code>openid</code> и <code>email</code>): только чтобы показать в настройках, какой аккаунт подключён. Он хранится на вашем ПК.</li>
+  </ul>
+  <h2>Что загружается</h2>
+  <p>Ваше хранилище в том виде, в каком оно лежит на диске. В него входит заголовок шифрования (соль, число раундов и ключ хранилища, обёрнутый мастер-паролем). Входит и каждый элемент, зашифрованный AES-256-GCM: названия, сайты, имена пользователей, пароли, заметки и коды двухэтапной проверки. Вне шифрования есть только технические данные для объединения версий между устройствами: случайные идентификаторы, счётчики версий и время каждого изменения. Мастер-пароль никогда не загружается и нигде не хранится.</p>
+  <h2>Куда это отправляется и где хранится</h2>
+  <p>Данные идут напрямую с вашего ПК в Google по HTTPS, через Google Drive API. Доступ, который даёт Google, хранится в диспетчере учётных данных Windows на вашем ПК, а не в файле. У Gota нет для этого серверов, и разработчик Gota ничего не получает.</p>
+  <h2>Перенос паролей из Google</h2>
+  <p>Gota не читает Диспетчер паролей Google: Google этого не разрешает. Если нажать «Перенести», Gota откроет страницу Google, где вы сами экспортируете пароли. Скачанный файл импортируется в хранилище на вашем ПК. Затем Gota перезаписывает и удаляет его, потому что в нём пароли не зашифрованы. Этот файл никуда не загружается.</p>
+  <h2>Ограниченное использование</h2>
+  <p>Использование Gota информации, полученной через API Google, и её передача другим приложениям соответствуют <a href="https://developers.google.com/terms/api-services-user-data-policy">Правилам в отношении данных пользователей сервисов Google API</a>, включая требования об ограниченном использовании. Gota использует эти данные только для хранения и синхронизации вашего хранилища. Они не используются для рекламы, не продаются, никому не передаются, не применяются для обучения или улучшения моделей искусственного интеллекта, и их не читает ни один человек.</p>
+  <h2>Чего Gota не делает</h2>
+  <p>В Gota нет рекламы и телеметрии. Gota не создаёт собственных аккаунтов, не хранит ваши данные на серверах Gota и не использует аккаунт Google ни для чего, кроме описанного выше.</p>
+  <h2>Как всё удалить</h2>
+  <ul>
+    <li>В Gota: Настройки › Пароли › <strong>Отключить</strong>. Так доступ будет забыт на этом ПК.</li>
+    <li>Чтобы отозвать доступ на всех устройствах: в <a href="https://myaccount.google.com/connections">аккаунте Google › Связанные приложения и сервисы</a> удалите Gota.</li>
+    <li>Чтобы удалить копию на Диске: в веб-версии Google Диска откройте Настройки › Управление приложениями › Gota › Параметры и выберите «Удалить скрытые данные приложения».</li>
+  </ul>
+  <h2>Изменения и контакты</h2>
+  <p>Если политика изменится, эта страница и её дата будут обновлены. Вопросы: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="zh-Hans" lang="zh-Hans">
+  <h1>Gota 隐私政策：你的密码和 Google 账号</h1>
+  <p class="fecha">最后更新：2026 年 12 月 1 日</p>
+  <p><strong>简而言之。</strong>连接 Google 账号是可选的。连接后，Gota 会在你的 Google 云端硬盘中保存一份密码库副本，副本已用你的主密码加密。Google、Gota 的开发者和其他任何人都无法读取。你的电脑和 Google 之间没有 Gota 的服务器。</p>
+  <h2>Gota 使用哪些 Google 数据</h2>
+  <ul>
+    <li><strong>云端硬盘中的一个隐藏文件夹</strong>（<code>drive.appdata</code> 权限）：Gota 只在其中创建、读取和更新一个文件 <code>gota-claves.json</code>。这个文件夹不会出现在你的文件中，Gota 也无法查看或改动云端硬盘里的其他任何内容。</li>
+    <li><strong>你的电子邮件地址</strong>（<code>openid</code> 和 <code>email</code> 权限）：只用于在设置中显示连接的是哪个账号。它保存在你的电脑上。</li>
+  </ul>
+  <h2>上传的内容</h2>
+  <p>与你磁盘上完全相同的密码库。其中包括加密头（盐值、迭代次数，以及用主密码封装的密码库密钥），也包括用 AES-256-GCM 加密的每个条目：标题、网站、用户名、密码、备注和两步验证码。加密之外只有用于在设备之间合并版本的技术数据：随机标识符、版本计数器和每次更改的时间。你的主密码从不上传，也不保存在任何地方。</p>
+  <h2>发送到哪里、保存在哪里</h2>
+  <p>数据通过 HTTPS 和 Google Drive API，从你的电脑直接发送到 Google。Google 授予的访问权限保存在你电脑的 Windows 凭据管理器中，而不是文件里。Gota 没有为此设置服务器，Gota 的开发者也不会收到任何东西。</p>
+  <h2>从 Google 导入密码</h2>
+  <p>Gota 不读取 Google 密码管理器：Google 不允许这样做。点按“导入”后，Gota 会打开 Google 的页面，由你自己导出密码。下载的文件会在你的电脑上导入密码库。之后，由于其中的密码未加密，Gota 会覆盖并删除该文件。这个文件不会上传到任何地方。</p>
+  <h2>有限使用</h2>
+  <p>Gota 对从 Google API 获取的信息的使用以及向任何其他应用的传输，都将遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服务用户数据政策</a>，包括其中的有限使用要求。Gota 只用这些数据来保存和同步你的密码库，不用于广告，不出售，不与任何人共享，不用于训练或改进人工智能模型，也没有任何人阅读这些数据。</p>
+  <h2>不会做的事</h2>
+  <p>Gota 没有广告，也没有遥测。它不创建自己的账号，不把你的数据保存在 Gota 的服务器上，也不会把你的 Google 账号用于上述以外的任何用途。</p>
+  <h2>如何全部移除</h2>
+  <ul>
+    <li>在 Gota 中：设置 › 密码 › <strong>断开</strong>。这样会在这台电脑上忘记访问权限。</li>
+    <li>要在所有设备上停止访问：在<a href="https://myaccount.google.com/connections">你的 Google 账号 › 关联的应用和服务</a>中移除 Gota。</li>
+    <li>要删除云端硬盘中的副本：在网页版 Google 云端硬盘中打开 设置 › 管理应用 › Gota › 选项，然后选择“删除隐藏的应用数据”。</li>
+  </ul>
+  <h2>变更与联系</h2>
+  <p>如果本政策有变，会更新本页面及其日期。问题请联系：<a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a></p>
+</article>
+</main>
+</body>
+</html>

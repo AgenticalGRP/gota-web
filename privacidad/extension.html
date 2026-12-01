@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gota para el navegador: privacidad</title>
+<meta name="description" content="Política de privacidad de la extensión Gota para el navegador (Chrome, Edge y Brave).">
+<style>
+  :root { color-scheme: light dark; --fondo: #f5f5f7; --tarjeta: #ffffff; --texto: #1d1d1f; --nota: #56606b;
+    --linea: #d2d2d7; --acento: #0a6fb0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #000000; --tarjeta: #1c1c1e; --texto: #f5f5f7; --nota: #a1a1a6; --linea: #38383a; --acento: #26b0ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 12px 0 20px; border-bottom: 1px solid var(--linea); }
+  nav a { color: var(--acento); text-decoration: none; }
+  nav a:hover, nav a:focus-visible { text-decoration: underline; }
+  article { background: var(--tarjeta); border-radius: 14px; padding: 4px 22px 18px; margin-top: 24px; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 18px 0 4px; }
+  h2 { font-size: 1.05rem; margin: 22px 0 6px; }
+  p, ul { margin: 6px 0; }
+  ul { padding-left: 1.2em; }
+  li { margin: 4px 0; }
+  .fecha { color: var(--nota); font-size: 0.9rem; margin-top: 0; }
+  code { font-size: 0.92em; }
+  :lang(ko) { word-break: keep-all; }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Idioma / Language">
+  <a href="#es" hreflang="es">Español</a>
+  <a href="#en" hreflang="en">English</a>
+  <a href="#de" hreflang="de">Deutsch</a>
+  <a href="#fr" hreflang="fr">Français</a>
+  <a href="#pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+  <a href="#ja" hreflang="ja">日本語</a>
+  <a href="#ko" hreflang="ko">한국어</a>
+  <a href="#ru" hreflang="ru">Русский</a>
+  <a href="#zh-Hans" hreflang="zh-Hans">简体中文</a>
+</nav>
+
+<article id="es" lang="es">
+  <h1>Política de privacidad de «Gota para el navegador»</h1>
+  <p class="fecha">Última actualización: 20 de octubre de 2026</p>
+  <p><strong>En pocas palabras.</strong> La extensión no recopila datos personales, no usa internet y no tiene analítica
+    ni publicidad. Lo poco que lee del navegador solo va a la app Gota en tu misma PC, y solo con las funciones que dejas
+    encendidas.</p>
+  <h2>Qué lee la extensión</h2>
+  <ul>
+    <li><strong>Del video que suena,</strong> en las páginas donde está activa (YouTube; la página donde haces clic en
+      su icono; todos los sitios, solo si enciendes «Todos los sitios»): si suena o está en pausa, la posición, la
+      duración, la velocidad y si es en vivo. No lee el texto, los formularios, las direcciones ni nada más de las
+      páginas.</li>
+    <li><strong>De las pestañas:</strong> cuáles tienen sonido y si están silenciadas. El nombre de la pestaña, solo si
+      enciendes «Mostrar el nombre de la pestaña» (el navegador pide el permiso «tabs»).</li>
+    <li><strong>De las descargas:</strong> el nombre del archivo, cuánto se bajó, el total, el estado y, al terminar, la
+      ubicación del archivo en tu PC. Nunca la dirección web de la descarga.</li>
+  </ul>
+  <h2>Adónde va</h2>
+  <p>Solo a la app Gota instalada en la misma computadora, por la mensajería nativa del navegador: un canal local entre
+    programas de tu PC, no internet. La conexión se abre solo mientras hay algo que mostrar y se cierra sola. Al
+    conectarse, la extensión le dice a Gota el navegador, su versión y qué funciones tiene encendidas. Si Gota no está
+    instalada, nada va a ninguna parte. La extensión no tiene servidores ni cuentas y no manda nada a nadie: ni al
+    desarrollador ni a terceros.</p>
+  <h2>Lo que se guarda</h2>
+  <ul>
+    <li><strong>En el navegador:</strong> los ajustes de la extensión (qué funciones están encendidas) y si Gota contestó
+      alguna vez. Mientras el navegador está abierto, el estado del video y de la conexión.</li>
+    <li><strong>En Gota:</strong> muestra lo que recibe y no lo escribe en registros. Los nombres de las pestañas nunca
+      se guardan. Una descarga terminada queda en el estante de Gota como referencia al archivo (sin copiarlo) hasta que
+      la quitas. Gota anota con qué navegadores se conectó y cuándo fue la última vez.</li>
+  </ul>
+  <h2>Lo que no hace</h2>
+  <p>No usa internet, no carga código de afuera, no tiene analítica, publicidad ni cookies propias, no vende ni comparte
+    datos, y no usa nada para otro fin que mostrarlo en Gota.</p>
+  <h2>Permisos</h2>
+  <ul>
+    <li><code>activeTab</code> y <code>scripting</code>: activarla en la página donde haces clic y buscar el video que
+      suena.</li>
+    <li><code>storage</code>: guardar sus ajustes.</li>
+    <li><code>nativeMessaging</code>: hablar con Gota en tu PC.</li>
+    <li><code>downloads</code>: las descargas en vivo (se apagan en las opciones).</li>
+    <li><code>tabs</code> (opcional): el nombre de las pestañas que suenan.</li>
+    <li>YouTube y, opcional, todos los sitios: dónde busca el video.</li>
+  </ul>
+  <h2>Cómo quitarlo todo</h2>
+  <p>Apaga cualquier función en las opciones de la extensión: los permisos opcionales se devuelven. Al quitar la
+    extensión, el navegador borra sus ajustes. En Gota, quita el archivo del estante o vacíalo.</p>
+  <h2>Cambios y contacto</h2>
+  <p>Si esta política cambia, se actualizan esta página y su fecha. Preguntas: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="en" lang="en">
+  <h1>Privacy policy for “Gota for your browser”</h1>
+  <p class="fecha">Last updated: October 20, 2026</p>
+  <p><strong>In short.</strong> The extension does not collect personal data, does not use the internet and has no
+    analytics or ads. The little it reads from the browser only goes to the Gota app on your own PC, and only for the
+    features you leave on.</p>
+  <h2>What the extension reads</h2>
+  <ul>
+    <li><strong>About the video that is playing,</strong> on the pages where it is active (YouTube; the page where you
+      click its icon; all sites, only if you turn on “All sites”): whether it is playing or paused, the position, the
+      duration, the speed and whether it is live. It does not read the text, forms, addresses or anything else on the
+      pages.</li>
+    <li><strong>About tabs:</strong> which ones are playing sound and whether they are muted. The tab’s name only if you
+      turn on “Show the tab’s name” (the browser asks for the “tabs” permission).</li>
+    <li><strong>About downloads:</strong> the file name, how much has downloaded, the total, the state and, when it ends,
+      where the file is on your PC. Never the download’s web address.</li>
+  </ul>
+  <h2>Where it goes</h2>
+  <p>Only to the Gota app installed on the same computer, through the browser’s native messaging: a local channel
+    between programs on your PC, not the internet. The connection opens only while there is something to show and
+    closes by itself. When it connects, the extension tells Gota the browser, its version and which features are on. If
+    Gota is not installed, nothing goes anywhere. The extension has no servers or accounts and sends nothing to anyone:
+    not to the developer, not to third parties.</p>
+  <h2>What is stored</h2>
+  <ul>
+    <li><strong>In the browser:</strong> the extension’s settings (which features are on) and whether Gota ever
+      answered. While the browser is open, the state of the video and of the connection.</li>
+    <li><strong>In Gota:</strong> it shows what it receives and does not write it to logs. Tab names are never stored. A
+      finished download stays on Gota’s shelf as a reference to the file (without copying it) until you remove it. Gota
+      notes which browsers connected and when the last time was.</li>
+  </ul>
+  <h2>What it does not do</h2>
+  <p>It does not use the internet, does not load outside code, has no analytics, ads or cookies of its own, does not
+    sell or share data, and uses nothing for any purpose other than showing it in Gota.</p>
+  <h2>Permissions</h2>
+  <ul>
+    <li><code>activeTab</code> and <code>scripting</code>: turn it on for the page where you click and find the video
+      that is playing.</li>
+    <li><code>storage</code>: save its settings.</li>
+    <li><code>nativeMessaging</code>: talk to Gota on your PC.</li>
+    <li><code>downloads</code>: live downloads (they can be turned off in the options).</li>
+    <li><code>tabs</code> (optional): the name of the tabs playing sound.</li>
+    <li>YouTube and, optionally, all sites: where it looks for the video.</li>
+  </ul>
+  <h2>How to remove it all</h2>
+  <p>Turn off any feature in the extension’s options: optional permissions are given back. When you remove the
+    extension, the browser deletes its settings. In Gota, remove the file from the shelf or empty it.</p>
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, this page and its date are updated. Questions: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="de" lang="de">
+  <h1>Datenschutzerklärung für „Gota für deinen Browser“</h1>
+  <p class="fecha">Zuletzt aktualisiert: 20. Oktober 2026</p>
+  <p><strong>Kurz gesagt.</strong> Die Erweiterung sammelt keine personenbezogenen Daten, nutzt kein Internet und hat
+    weder Analyse noch Werbung. Das Wenige, das sie im Browser liest, geht nur an die App Gota auf deinem eigenen PC –
+    und nur für die Funktionen, die du eingeschaltet lässt.</p>
+  <h2>Was die Erweiterung liest</h2>
+  <ul>
+    <li><strong>Vom Video, das gerade läuft,</strong> auf den Seiten, auf denen sie aktiv ist (YouTube; die Seite, auf
+      der du auf ihr Symbol klickst; alle Websites nur, wenn du „Alle Websites“ einschaltest): ob es läuft oder pausiert,
+      die Position, die Dauer, die Geschwindigkeit und ob es live ist. Sie liest weder Text noch Formulare, Adressen oder
+      sonst etwas auf den Seiten.</li>
+    <li><strong>Von den Tabs:</strong> welche Ton abspielen und ob sie stummgeschaltet sind. Den Namen des Tabs nur, wenn
+      du „Den Namen des Tabs zeigen“ einschaltest (der Browser fragt nach der Berechtigung „tabs“).</li>
+    <li><strong>Von den Downloads:</strong> den Dateinamen, wie viel schon geladen ist, die Gesamtgröße, den Status und
+      am Ende, wo die Datei auf deinem PC liegt. Nie die Webadresse des Downloads.</li>
+  </ul>
+  <h2>Wohin es geht</h2>
+  <p>Nur an die App Gota auf demselben Computer, über das Native Messaging des Browsers: ein lokaler Kanal zwischen
+    Programmen auf deinem PC, nicht das Internet. Die Verbindung besteht nur, solange es etwas zu zeigen gibt, und
+    schließt sich von selbst. Beim Verbinden sagt die Erweiterung Gota den Browser, ihre Version und welche Funktionen an
+    sind. Ist Gota nicht installiert, geht nichts irgendwohin. Die Erweiterung hat keine Server und keine Konten und
+    schickt niemandem etwas: weder dem Entwickler noch Dritten.</p>
+  <h2>Was gespeichert wird</h2>
+  <ul>
+    <li><strong>Im Browser:</strong> die Einstellungen der Erweiterung (welche Funktionen an sind) und ob Gota je
+      geantwortet hat. Solange der Browser offen ist, der Zustand des Videos und der Verbindung.</li>
+    <li><strong>In Gota:</strong> Gota zeigt, was ankommt, und schreibt es nicht in Protokolle. Tab-Namen werden nie
+      gespeichert. Ein fertiger Download bleibt als Verweis auf die Datei (ohne sie zu kopieren) in Gotas Regal, bis du
+      ihn entfernst. Gota merkt sich, welche Browser sich verbunden haben und wann zuletzt.</li>
+  </ul>
+  <h2>Was sie nicht tut</h2>
+  <p>Sie nutzt kein Internet, lädt keinen fremden Code, hat keine Analyse, keine Werbung und keine eigenen Cookies,
+    verkauft oder teilt keine Daten und nutzt nichts für einen anderen Zweck, als es in Gota anzuzeigen.</p>
+  <h2>Berechtigungen</h2>
+  <ul>
+    <li><code>activeTab</code> und <code>scripting</code>: sie auf der Seite einschalten, auf der du klickst, und das
+      laufende Video finden.</li>
+    <li><code>storage</code>: ihre Einstellungen speichern.</li>
+    <li><code>nativeMessaging</code>: mit Gota auf deinem PC sprechen.</li>
+    <li><code>downloads</code>: Downloads live (in den Optionen abschaltbar).</li>
+    <li><code>tabs</code> (optional): der Name der Tabs mit Ton.</li>
+    <li>YouTube und optional alle Websites: wo sie das Video sucht.</li>
+  </ul>
+  <h2>Alles entfernen</h2>
+  <p>Schalte eine Funktion in den Optionen der Erweiterung aus: Optionale Berechtigungen werden zurückgegeben. Wenn du
+    die Erweiterung entfernst, löscht der Browser ihre Einstellungen. In Gota entfernst du die Datei aus dem Regal oder
+    leerst es.</p>
+  <h2>Änderungen und Kontakt</h2>
+  <p>Ändert sich diese Erklärung, werden diese Seite und ihr Datum aktualisiert. Fragen: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="fr" lang="fr">
+  <h1>Politique de confidentialité de « Gota pour ton navigateur »</h1>
+  <p class="fecha">Dernière mise à jour : 20 octobre 2026</p>
+  <p><strong>En bref.</strong> L’extension ne collecte aucune donnée personnelle, n’utilise pas Internet et n’a ni
+    analyse ni publicité. Le peu qu’elle lit dans le navigateur va seulement à l’app Gota sur ton propre PC, et seulement
+    pour les fonctions que tu laisses activées.</p>
+  <h2>Ce que l’extension lit</h2>
+  <ul>
+    <li><strong>De la vidéo en cours de lecture,</strong> sur les pages où elle est active (YouTube ; la page où tu
+      cliques sur son icône ; tous les sites, seulement si tu actives « Tous les sites ») : si elle joue ou est en pause,
+      la position, la durée, la vitesse et si c’est du direct. Elle ne lit ni le texte, ni les formulaires, ni les
+      adresses, ni rien d’autre des pages.</li>
+    <li><strong>Des onglets :</strong> lesquels jouent du son et s’ils sont coupés. Le nom de l’onglet seulement si tu
+      actives « Afficher le nom de l’onglet » (le navigateur demande l’autorisation « tabs »).</li>
+    <li><strong>Des téléchargements :</strong> le nom du fichier, la quantité téléchargée, le total, l’état et, à la fin,
+      l’emplacement du fichier sur ton PC. Jamais l’adresse web du téléchargement.</li>
+  </ul>
+  <h2>Où ça va</h2>
+  <p>Seulement à l’app Gota installée sur le même ordinateur, par la messagerie native du navigateur : un canal local
+    entre programmes de ton PC, pas Internet. La connexion s’ouvre seulement tant qu’il y a quelque chose à montrer et
+    se ferme toute seule. En se connectant, l’extension indique à Gota le navigateur, sa version et les fonctions
+    activées. Si Gota n’est pas installée, rien ne part nulle part. L’extension n’a ni serveurs ni comptes et n’envoie
+    rien à personne : ni au développeur, ni à des tiers.</p>
+  <h2>Ce qui est enregistré</h2>
+  <ul>
+    <li><strong>Dans le navigateur :</strong> les réglages de l’extension (les fonctions activées) et si Gota a déjà
+      répondu. Tant que le navigateur est ouvert, l’état de la vidéo et de la connexion.</li>
+    <li><strong>Dans Gota :</strong> elle affiche ce qu’elle reçoit et ne l’écrit pas dans des journaux. Les noms des
+      onglets ne sont jamais enregistrés. Un téléchargement terminé reste sur l’étagère de Gota comme référence au
+      fichier (sans le copier) jusqu’à ce que tu l’enlèves. Gota note quels navigateurs se sont connectés et quand la
+      dernière fois.</li>
+  </ul>
+  <h2>Ce qu’elle ne fait pas</h2>
+  <p>Elle n’utilise pas Internet, ne charge pas de code extérieur, n’a ni analyse, ni publicité, ni cookies à elle, ne
+    vend ni ne partage de données, et n’utilise rien à d’autres fins que l’afficher dans Gota.</p>
+  <h2>Autorisations</h2>
+  <ul>
+    <li><code>activeTab</code> et <code>scripting</code> : l’activer sur la page où tu cliques et trouver la vidéo en
+      cours.</li>
+    <li><code>storage</code> : enregistrer ses réglages.</li>
+    <li><code>nativeMessaging</code> : parler à Gota sur ton PC.</li>
+    <li><code>downloads</code> : les téléchargements en direct (désactivables dans les options).</li>
+    <li><code>tabs</code> (facultative) : le nom des onglets qui jouent du son.</li>
+    <li>YouTube et, en option, tous les sites : où elle cherche la vidéo.</li>
+  </ul>
+  <h2>Tout retirer</h2>
+  <p>Désactive une fonction dans les options de l’extension : les autorisations facultatives sont rendues. Quand tu
+    retires l’extension, le navigateur efface ses réglages. Dans Gota, enlève le fichier de l’étagère ou vide-la.</p>
+  <h2>Changements et contact</h2>
+  <p>Si cette politique change, cette page et sa date sont mises à jour. Questions : <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="pt-BR" lang="pt-BR">
+  <h1>Política de privacidade do “Gota para o seu navegador”</h1>
+  <p class="fecha">Última atualização: 20 de outubro de 2026</p>
+  <p><strong>Em poucas palavras.</strong> A extensão não coleta dados pessoais, não usa a internet e não tem análises
+    nem anúncios. O pouco que ela lê do navegador vai só para o app Gota no seu próprio PC, e só para as funções que você
+    deixa ativadas.</p>
+  <h2>O que a extensão lê</h2>
+  <ul>
+    <li><strong>Do vídeo que está tocando,</strong> nas páginas onde ela está ativa (YouTube; a página onde você clica no
+      ícone dela; todos os sites, só se você ativar “Todos os sites”): se está tocando ou pausado, a posição, a duração,
+      a velocidade e se é ao vivo. Ela não lê o texto, os formulários, os endereços nem mais nada das páginas.</li>
+    <li><strong>Das abas:</strong> quais estão com som e se estão silenciadas. O nome da aba só se você ativar “Mostrar o
+      nome da aba” (o navegador pede a permissão “tabs”).</li>
+    <li><strong>Dos downloads:</strong> o nome do arquivo, quanto já baixou, o total, o estado e, ao terminar, onde o
+      arquivo ficou no seu PC. Nunca o endereço da web do download.</li>
+  </ul>
+  <h2>Para onde vai</h2>
+  <p>Só para o app Gota instalado no mesmo computador, pelo native messaging do navegador: um canal local entre
+    programas do seu PC, não a internet. A conexão abre só enquanto há algo para mostrar e fecha sozinha. Ao se conectar,
+    a extensão informa à Gota o navegador, a versão dela e quais funções estão ativadas. Se a Gota não estiver instalada,
+    nada vai a lugar nenhum. A extensão não tem servidores nem contas e não envia nada a ninguém: nem ao desenvolvedor,
+    nem a terceiros.</p>
+  <h2>O que fica guardado</h2>
+  <ul>
+    <li><strong>No navegador:</strong> as configurações da extensão (quais funções estão ativadas) e se a Gota já
+      respondeu alguma vez. Enquanto o navegador está aberto, o estado do vídeo e da conexão.</li>
+    <li><strong>Na Gota:</strong> ela mostra o que recebe e não grava em registros. Os nomes das abas nunca são
+      guardados. Um download concluído fica na prateleira da Gota como referência ao arquivo (sem copiá-lo) até você
+      tirá-lo. A Gota anota quais navegadores se conectaram e quando foi a última vez.</li>
+  </ul>
+  <h2>O que ela não faz</h2>
+  <p>Não usa a internet, não carrega código de fora, não tem análises, anúncios nem cookies próprios, não vende nem
+    compartilha dados e não usa nada para outro fim além de mostrar na Gota.</p>
+  <h2>Permissões</h2>
+  <ul>
+    <li><code>activeTab</code> e <code>scripting</code>: ativá-la na página onde você clica e encontrar o vídeo que está
+      tocando.</li>
+    <li><code>storage</code>: guardar as configurações.</li>
+    <li><code>nativeMessaging</code>: falar com a Gota no seu PC.</li>
+    <li><code>downloads</code>: os downloads ao vivo (dá para desativar nas opções).</li>
+    <li><code>tabs</code> (opcional): o nome das abas com som.</li>
+    <li>YouTube e, opcionalmente, todos os sites: onde ela procura o vídeo.</li>
+  </ul>
+  <h2>Como tirar tudo</h2>
+  <p>Desative qualquer função nas opções da extensão: as permissões opcionais são devolvidas. Ao remover a extensão, o
+    navegador apaga as configurações dela. Na Gota, tire o arquivo da prateleira ou esvazie-a.</p>
+  <h2>Mudanças e contato</h2>
+  <p>Se esta política mudar, esta página e a data dela são atualizadas. Dúvidas: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="ja" lang="ja">
+  <h1>「ブラウザー用 Gota」のプライバシーポリシー</h1>
+  <p class="fecha">最終更新日: 2026 年 10 月 20 日</p>
+  <p><strong>要点。</strong>この拡張機能は個人データを収集せず、インターネットを使わず、分析も広告もありません。ブラウザーから読み取るわずかな情報は、あなたの
+    PC 上の Gota アプリにだけ送られ、それもオンにしている機能に必要な分だけです。</p>
+  <h2>拡張機能が読み取るもの</h2>
+  <ul>
+    <li><strong>再生中の動画について：</strong>拡張機能がオンになっているページ（YouTube、アイコンをクリックしたページ、「すべてのサイト」をオンにした場合のみすべてのサイト）で、再生中か一時停止中か、再生位置、長さ、速度、ライブかどうか。ページのテキスト、フォーム、アドレスなど、それ以外は読み取りません。</li>
+    <li><strong>タブについて：</strong>どのタブから音が出ているか、ミュートかどうか。タブの名前は「タブの名前を表示」をオンにした場合のみです（ブラウザーが「tabs」権限を求めます）。</li>
+    <li><strong>ダウンロードについて：</strong>ファイル名、ダウンロード済みの量、合計、状態、そして完了時には PC 上のファイルの場所。ダウンロード元の
+      Web アドレスは読み取りません。</li>
+  </ul>
+  <h2>送り先</h2>
+  <p>同じコンピューターにインストールされた Gota アプリだけです。ブラウザーのネイティブ メッセージングという、PC
+    内のプログラム同士をつなぐローカルの通り道を使い、インターネットは使いません。接続は表示するものがある間だけ開き、自動で閉じます。接続するとき、拡張機能は Gota
+    にブラウザーの種類、自身のバージョン、オンになっている機能を伝えます。Gota
+    がインストールされていなければ、どこにも送られません。拡張機能にはサーバーもアカウントもなく、開発者にも第三者にも何も送りません。</p>
+  <h2>保存されるもの</h2>
+  <ul>
+    <li><strong>ブラウザー内：</strong>拡張機能の設定（どの機能がオンか）と、Gota が一度でも応答したかどうか。ブラウザーを開いている間は、動画と接続の状態。</li>
+    <li><strong>Gota 内：</strong>受け取った情報を表示するだけで、ログには書きません。タブの名前は保存しません。完了したダウンロードは、ファイルへの参照として（コピーせずに）取り除くまで
+      Gota のシェルフに残ります。Gota はどのブラウザーが接続したかと、最後に接続した日時を記録します。</li>
+  </ul>
+  <h2>しないこと</h2>
+  <p>インターネットを使わず、外部のコードを読み込まず、分析・広告・独自の Cookie もなく、データを売ったり共有したりせず、Gota
+    での表示以外の目的には何も使いません。</p>
+  <h2>権限</h2>
+  <ul>
+    <li><code>activeTab</code> と <code>scripting</code>：クリックしたページでオンにし、再生中の動画を見つけるため。</li>
+    <li><code>storage</code>：設定を保存するため。</li>
+    <li><code>nativeMessaging</code>：PC 上の Gota と通信するため。</li>
+    <li><code>downloads</code>：ダウンロードのリアルタイム表示（オプションでオフにできます）。</li>
+    <li><code>tabs</code>（任意）：音が出ているタブの名前。</li>
+    <li>YouTube と、任意ですべてのサイト：動画を探す場所。</li>
+  </ul>
+  <h2>すべて取り除くには</h2>
+  <p>拡張機能のオプションで機能をオフにすると、任意の権限は返されます。拡張機能を削除すると、ブラウザーがその設定を消去します。Gota
+    では、シェルフからファイルを取り除くか、シェルフを空にします。</p>
+  <h2>変更と連絡先</h2>
+  <p>このポリシーが変わった場合は、このページと日付を更新します。お問い合わせ: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a></p>
+</article>
+
+<article id="ko" lang="ko">
+  <h1>“브라우저용 Gota” 개인정보 처리방침</h1>
+  <p class="fecha">최종 업데이트: 2026년 10월 20일</p>
+  <p><strong>요약.</strong> 이 확장 프로그램은 개인 데이터를 수집하지 않고, 인터넷을 사용하지 않으며, 분석이나 광고도 없습니다. 브라우저에서 읽는
+    적은 정보는 내 PC에 있는 Gota 앱으로만 가며, 켜 둔 기능에 필요한 만큼만 갑니다.</p>
+  <h2>확장 프로그램이 읽는 것</h2>
+  <ul>
+    <li><strong>재생 중인 동영상:</strong> 확장 프로그램이 켜져 있는 페이지(YouTube, 아이콘을 클릭한 페이지, “모든 사이트”를 켠 경우에만 모든
+      사이트)에서 재생 중인지 일시정지인지, 위치, 길이, 속도, 라이브인지 여부. 페이지의 텍스트, 양식, 주소 등 다른 것은 읽지 않습니다.</li>
+    <li><strong>탭:</strong> 어떤 탭에서 소리가 나는지, 음소거되어 있는지. 탭 이름은 “탭 이름 표시”를 켠 경우에만 읽습니다(브라우저가 ‘tabs’
+      권한을 요청합니다).</li>
+    <li><strong>다운로드:</strong> 파일 이름, 받은 양, 전체 크기, 상태, 그리고 끝나면 PC에서 파일이 있는 위치. 다운로드의 웹 주소는 읽지
+      않습니다.</li>
+  </ul>
+  <h2>보내는 곳</h2>
+  <p>같은 컴퓨터에 설치된 Gota 앱으로만 보냅니다. 브라우저의 네이티브 메시징, 즉 PC 안의 프로그램끼리 쓰는 로컬 통로를 사용하며 인터넷은 쓰지
+    않습니다. 연결은 보여 줄 것이 있는 동안만 열리고 저절로 닫힙니다. 연결할 때 확장 프로그램은 Gota에 브라우저 종류, 자신의 버전, 켜져 있는 기능을
+    알려 줍니다. Gota가 설치되어 있지 않으면 아무 데도 가지 않습니다. 확장 프로그램에는 서버도 계정도 없으며, 개발자에게도 제3자에게도 아무것도 보내지
+    않습니다.</p>
+  <h2>저장되는 것</h2>
+  <ul>
+    <li><strong>브라우저:</strong> 확장 프로그램 설정(어떤 기능이 켜져 있는지)과 Gota가 응답한 적이 있는지. 브라우저가 열려 있는 동안은
+      동영상과 연결 상태.</li>
+    <li><strong>Gota:</strong> 받은 정보를 보여 줄 뿐 로그에 기록하지 않습니다. 탭 이름은 저장하지 않습니다. 끝난 다운로드는 파일에 대한
+      참조로(복사하지 않고) 사용자가 치울 때까지 Gota의 선반에 남습니다. Gota는 어떤 브라우저가 연결했는지와 마지막 연결 시각을 기록합니다.</li>
+  </ul>
+  <h2>하지 않는 것</h2>
+  <p>인터넷을 쓰지 않고, 외부 코드를 불러오지 않으며, 분석·광고·자체 쿠키가 없고, 데이터를 팔거나 공유하지 않으며, Gota에 보여 주는 것 외의
+    목적으로는 아무것도 쓰지 않습니다.</p>
+  <h2>권한</h2>
+  <ul>
+    <li><code>activeTab</code>, <code>scripting</code>: 클릭한 페이지에서 켜고 재생 중인 동영상을 찾기 위해.</li>
+    <li><code>storage</code>: 설정을 저장하기 위해.</li>
+    <li><code>nativeMessaging</code>: PC의 Gota와 통신하기 위해.</li>
+    <li><code>downloads</code>: 실시간 다운로드(옵션에서 끌 수 있음).</li>
+    <li><code>tabs</code>(선택): 소리 나는 탭의 이름.</li>
+    <li>YouTube와 선택적으로 모든 사이트: 동영상을 찾는 곳.</li>
+  </ul>
+  <h2>모두 지우려면</h2>
+  <p>확장 프로그램 옵션에서 기능을 끄면 선택 권한이 반환됩니다. 확장 프로그램을 제거하면 브라우저가 설정을 지웁니다. Gota에서는 선반에서 파일을
+    치우거나 선반을 비웁니다.</p>
+  <h2>변경 및 연락처</h2>
+  <p>이 방침이 바뀌면 이 페이지와 날짜를 업데이트합니다. 문의: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a></p>
+</article>
+
+<article id="ru" lang="ru">
+  <h1>Политика конфиденциальности «Gota для браузера»</h1>
+  <p class="fecha">Последнее обновление: 20 октября 2026 г.</p>
+  <p><strong>Коротко.</strong> Расширение не собирает персональные данные, не пользуется интернетом, в нём нет аналитики
+    и рекламы. То немногое, что оно читает в браузере, уходит только в приложение Gota на вашем же ПК и только для
+    функций, которые вы оставили включёнными.</p>
+  <h2>Что читает расширение</h2>
+  <ul>
+    <li><strong>О видео, которое играет,</strong> на страницах, где расширение включено (YouTube; страница, где вы нажали
+      на его значок; все сайты — только если вы включили «Все сайты»): играет ли оно или на паузе, позицию,
+      длительность, скорость и идёт ли прямая трансляция. Текст, формы, адреса и всё остальное на страницах оно не
+      читает.</li>
+    <li><strong>О вкладках:</strong> какие из них играют звук и выключен ли у них звук. Название вкладки — только если вы
+      включили «Показывать название вкладки» (браузер запросит разрешение «tabs»).</li>
+    <li><strong>О загрузках:</strong> имя файла, сколько уже загружено, общий размер, состояние и по завершении — где
+      лежит файл на вашем ПК. Веб-адрес загрузки — никогда.</li>
+  </ul>
+  <h2>Куда это уходит</h2>
+  <p>Только в приложение Gota, установленное на том же компьютере, через нативный обмен сообщениями браузера: это
+    локальный канал между программами на вашем ПК, а не интернет. Соединение открывается, только пока есть что
+    показать, и закрывается само. При подключении расширение сообщает Gota браузер, свою версию и какие функции
+    включены. Если Gota не установлена, ничего никуда не уходит. У расширения нет серверов и учётных записей, и оно
+    ничего никому не отправляет: ни разработчику, ни третьим лицам.</p>
+  <h2>Что сохраняется</h2>
+  <ul>
+    <li><strong>В браузере:</strong> настройки расширения (какие функции включены) и отвечала ли Gota хоть раз. Пока
+      браузер открыт — состояние видео и соединения.</li>
+    <li><strong>В Gota:</strong> она показывает то, что получает, и не пишет это в журналы. Названия вкладок никогда не
+      сохраняются. Завершённая загрузка остаётся на полке Gota как ссылка на файл (без копирования), пока вы её не
+      уберёте. Gota запоминает, какие браузеры подключались и когда это было в последний раз.</li>
+  </ul>
+  <h2>Чего оно не делает</h2>
+  <p>Не пользуется интернетом, не загружает внешний код, не содержит аналитики, рекламы и собственных cookie, не
+    продаёт и не передаёт данные и не использует их ни для чего, кроме показа в Gota.</p>
+  <h2>Разрешения</h2>
+  <ul>
+    <li><code>activeTab</code> и <code>scripting</code>: включить расширение на странице, где вы нажали, и найти
+      играющее видео.</li>
+    <li><code>storage</code>: сохранить настройки.</li>
+    <li><code>nativeMessaging</code>: общаться с Gota на вашем ПК.</li>
+    <li><code>downloads</code>: загрузки в реальном времени (отключаются в настройках).</li>
+    <li><code>tabs</code> (необязательно): названия вкладок со звуком.</li>
+    <li>YouTube и, по желанию, все сайты: где искать видео.</li>
+  </ul>
+  <h2>Как всё убрать</h2>
+  <p>Выключите любую функцию в настройках расширения — необязательные разрешения вернутся. При удалении расширения
+    браузер стирает его настройки. В Gota уберите файл с полки или очистите её.</p>
+  <h2>Изменения и контакты</h2>
+  <p>Если политика изменится, эта страница и её дата будут обновлены. Вопросы: <a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a>.</p>
+</article>
+
+<article id="zh-Hans" lang="zh-Hans">
+  <h1>“Gota 浏览器扩展”隐私政策</h1>
+  <p class="fecha">最后更新：2026 年 10 月 20 日</p>
+  <p><strong>简而言之。</strong>本扩展不收集个人数据，不使用互联网，也没有分析或广告。它从浏览器读取的少量信息只会发给你自己电脑上的 Gota
+    应用，而且只用于你开启的功能。</p>
+  <h2>扩展读取什么</h2>
+  <ul>
+    <li><strong>正在播放的视频：</strong>在扩展启用的页面上（YouTube；你点击其图标的页面；只有开启“所有网站”时才包括所有网站），读取视频是在播放还是暂停、播放位置、时长、速度以及是否为直播。不读取页面上的文字、表单、网址或其他任何内容。</li>
+    <li><strong>标签页：</strong>哪些标签页在发声、是否已静音。只有开启“显示标签页名称”时才读取标签页名称（浏览器会请求“tabs”权限）。</li>
+    <li><strong>下载：</strong>文件名、已下载量、总大小、状态，以及完成后文件在你电脑上的位置。从不读取下载的网址。</li>
+  </ul>
+  <h2>发往哪里</h2>
+  <p>只发给同一台电脑上安装的 Gota
+    应用，通过浏览器的原生消息传递：这是你电脑上程序之间的本地通道，不经过互联网。连接只在有内容要显示时打开，结束后自动关闭。连接时，扩展会告诉 Gota
+    浏览器类型、扩展版本以及开启了哪些功能。如果没有安装 Gota，信息不会发往任何地方。扩展没有服务器，也没有账户，不向任何人发送任何内容：既不发给开发者，也不发给第三方。</p>
+  <h2>会保存什么</h2>
+  <ul>
+    <li><strong>在浏览器中：</strong>扩展的设置（开启了哪些功能），以及 Gota 是否曾经回应过。浏览器打开期间，还有视频和连接的状态。</li>
+    <li><strong>在 Gota 中：</strong>它只显示收到的信息，不写入日志。标签页名称从不保存。已完成的下载会作为指向文件的引用（不复制文件）留在 Gota
+      的文件架上，直到你移除。Gota 会记录哪些浏览器连接过以及最后一次连接的时间。</li>
+  </ul>
+  <h2>它不做什么</h2>
+  <p>不使用互联网，不加载外部代码，没有分析、广告或自己的 Cookie，不出售也不分享数据，除了在 Gota 中显示之外不作任何其他用途。</p>
+  <h2>权限</h2>
+  <ul>
+    <li><code>activeTab</code> 和 <code>scripting</code>：在你点击的页面上开启扩展，并找到正在播放的视频。</li>
+    <li><code>storage</code>：保存设置。</li>
+    <li><code>nativeMessaging</code>：与你电脑上的 Gota 通信。</li>
+    <li><code>downloads</code>：实时下载（可在选项中关闭）。</li>
+    <li><code>tabs</code>（可选）：正在发声的标签页名称。</li>
+    <li>YouTube，以及可选的所有网站：在哪里查找视频。</li>
+  </ul>
+  <h2>如何全部移除</h2>
+  <p>在扩展的选项中关闭任何功能，可选权限就会交还。移除扩展时，浏览器会删除它的设置。在 Gota 中，从文件架上移除文件或清空文件架。</p>
+  <h2>变更与联系</h2>
+  <p>如果本政策有变，会更新本页面及其日期。问题请联系：<a href="mailto:anthony.agenticalgrp@gmail.com">anthony.agenticalgrp@gmail.com</a></p>
+</article>
+</main>
+</body>
+</html>
