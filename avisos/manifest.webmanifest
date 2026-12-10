@@ -1,0 +1,12 @@
+{
+  "name": "Gota",
+  "short_name": "Gota",
+  "description": "Avisos de tu PC con Gota en el iPhone.",
+  "display": "standalone",
+  "scope": "./",
+  "background_color": "#f5f5f7",
+  "theme_color": "#0a6fb0",
+  "icons": [
+    { "src": "gota.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

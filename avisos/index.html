@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Solo lo de este sitio: app.js, sw.js, el manifiesto y el icono. Sin scripts en línea ni nada de afuera. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gota</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gota">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="gota.png">
+<link rel="apple-touch-icon" href="gota.png">
+<style>
+  :root { color-scheme: light dark; --fondo: #f5f5f7; --tarjeta: #ffffff; --texto: #1d1d1f; --nota: #56606b;
+    --linea: #d2d2d7; --acento: #0a6fb0; --sobre: #ffffff; --bien: #1a7f37; --mal: #b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo: #000000; --tarjeta: #1c1c1e; --texto: #f5f5f7; --nota: #a1a1a6; --linea: #38383a; --acento: #26b0ff;
+      --sobre: #00212f; --bien: #5fd37a; --mal: #ff8a80; }
+  }
+  * { box-sizing: border-box; }
+  /* 17 px, y en el iPhone el tamaño de texto que eligió la persona (Ajustes › Pantalla y brillo › Tamaño del texto). */
+  html { -webkit-text-size-adjust: 100%; font-size: 106.25%; }
+  @supports (font: -apple-system-body) { html { font: -apple-system-body; } }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+    font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  main { max-width: 520px; margin: 0 auto; padding: 20px 16px 48px; }
+  .marca { display: flex; align-items: center; gap: 14px; margin: 8px 0 16px; }
+  .marca img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0; }
+  h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  .tarjeta { background: var(--tarjeta); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+  p { margin: 6px 0; }
+  .nota { color: var(--nota); font-size: 0.92rem; }
+  .estado { font-weight: 600; }
+  .estado.bien { color: var(--bien); }
+  .estado.mal { color: var(--mal); }
+  /* Toques de 44 pt o más. */
+  button, a.boton { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px;
+    margin: 12px 0 0; padding: 12px 18px; border: 0; border-radius: 14px; background: var(--acento); color: var(--sobre);
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button.suave { background: transparent; color: var(--acento); border: 1.5px solid var(--linea); }
+  button:disabled { opacity: 0.55; cursor: default; }
+  button:focus-visible, a.boton:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  ol.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 10px 0 0; }
+  ol.pasos li { counter-increment: paso; display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; }
+  ol.pasos li::before { content: counter(paso); flex: none; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--acento); color: var(--sobre); font-weight: 700; display: grid; place-items: center; font-size: 0.95rem; }
+  svg.dibujo { display: block; width: 100%; height: auto; margin: 10px 0 4px; }
+  svg.dibujo .caja { fill: var(--fondo); stroke: var(--linea); stroke-width: 1.5; }
+  svg.dibujo .trazo { fill: none; stroke: var(--acento); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  svg.dibujo .relleno { fill: var(--acento); }
+  svg.dibujo .gota { fill: var(--sobre); }
+  svg.dibujo .texto { fill: var(--texto); font: 600 13px system-ui, -apple-system, sans-serif; }
+  .host { display: block; font-weight: 700; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  :lang(ko) { word-break: keep-all; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><img src="gota.png" alt=""><h1 id="titulo">Gota</h1></div>
+
+  <!-- Falta algo: se abrió sin los datos de la PC. -->
+  <section id="sinDatos" class="tarjeta" hidden>
+    <h2 data-t="sinDatosTitulo"></h2>
+    <p data-t="sinDatosTexto"></p>
+  </section>
+
+  <!-- No es la web app de la pantalla de inicio: cómo hacerlo. -->
+  <section id="instalar" class="tarjeta" hidden>
+    <h2 data-t="instalarTitulo"></h2>
+    <p data-t="instalarTexto"></p>
+    <svg class="dibujo" viewBox="0 0 360 150" role="img" aria-labelledby="dibujoTitulo">
+      <title id="dibujoTitulo" data-t="dibujoTitulo"></title>
+      <!-- 1. Compartir -->
+      <rect class="caja" x="6" y="8" width="108" height="134" rx="12"/>
+      <text class="texto" x="60" y="30" text-anchor="middle">1</text>
+      <rect class="trazo" x="40" y="62" width="40" height="44" rx="6"/>
+      <path class="trazo" d="M60 82 V40 M48 52 L60 40 L72 52"/>
+      <!-- 2. Añadir a inicio -->
+      <rect class="caja" x="126" y="8" width="108" height="134" rx="12"/>
+      <text class="texto" x="180" y="30" text-anchor="middle">2</text>
+      <rect class="trazo" x="158" y="62" width="44" height="44" rx="10"/>
+      <path class="trazo" d="M180 72 V96 M168 84 H192"/>
+      <!-- 3. Abrir desde el icono -->
+      <rect class="caja" x="246" y="8" width="108" height="134" rx="12"/>
+      <text class="texto" x="300" y="30" text-anchor="middle">3</text>
+      <circle class="relleno" cx="300" cy="84" r="22"/>
+      <path class="gota" d="M300 68 C292 80 289 85 289 90 A11 11 0 0 0 311 90 C311 85 308 80 300 68 Z"/>
+      <path class="trazo" d="M121 84 H131 M241 84 H251" stroke-width="2"/>
+    </svg>
+    <ol class="pasos">
+      <li data-t="instalarPaso1"></li>
+      <li data-t="instalarPaso2"></li>
+      <li data-t="instalarPaso3"></li>
+    </ol>
+  </section>
+
+  <!-- Sin soporte (iOS anterior a 16.4 u otro navegador). -->
+  <section id="sinSoporte" class="tarjeta" hidden>
+    <h2 data-t="sinSoporteTitulo"></h2>
+    <p data-t="sinSoporteTexto"></p>
+  </section>
+
+  <!-- Activar avisos. -->
+  <section id="activar" class="tarjeta" hidden>
+    <h2 data-t="activarTitulo"></h2>
+    <p data-t="activarTexto"></p>
+    <p class="nota"><span data-t="destino"></span> <span id="destinoHost" class="host"></span></p>
+    <button id="botonActivar" type="button" data-t="activarBoton"></button>
+    <button id="botonReenviar" type="button" class="suave" data-t="reenviarBoton" hidden></button>
+    <button id="botonApagar" type="button" class="suave" data-t="apagarBoton" hidden></button>
+    <p id="estado" class="estado" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Lo que abre un aviso cuando iOS no dejó abrir la PC directo. -->
+  <section id="abrir" class="tarjeta" hidden>
+    <h2 data-t="abrirTitulo"></h2>
+    <p data-t="abrirTexto"></p>
+    <p class="nota"><span id="abrirHost" class="host"></span></p>
+    <a id="abrirEnlace" class="boton" rel="noopener noreferrer" data-t="abrirBoton"></a>
+  </section>
+
+  <p class="nota" data-t="privacidad"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
