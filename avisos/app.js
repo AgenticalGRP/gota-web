@@ -26,6 +26,8 @@ const TEXTOS = {
     enviando: 'Mandando a tu PC…',
     activos: 'Avisos activados en este iPhone.',
     denegado: 'El permiso está denegado. Actívalo en Ajustes › Notificaciones › Gota y vuelve a intentarlo.',
+    denegadoSinPregunta: 'iOS no mostró la pregunta. Si abriste esta página desde Gota, ábrela en Safari, añádela a la pantalla de inicio y ábrela desde su icono. Si antes elegiste «No permitir», actívalo en Ajustes › Notificaciones › Gota.',
+    sinElegir: 'No se eligió nada. Vuelve a tocar el botón y elige «Permitir».',
     error: 'No se pudieron activar los avisos. Revisa la conexión y vuelve a intentarlo.',
     apagado: 'Avisos desactivados.',
     destinoMalo: 'La dirección de la PC no es de tu red de casa; por seguridad no se envía nada.',
@@ -58,6 +60,8 @@ const TEXTOS = {
     enviando: 'Sending to your PC…',
     activos: 'Notifications are on for this iPhone.',
     denegado: 'Permission is denied. Turn it on in Settings › Notifications › Gota and try again.',
+    denegadoSinPregunta: 'iOS didn’t ask. If you opened this page from Gota, open it in Safari, add it to your Home Screen and open it from its icon. If you chose “Don’t Allow” before, turn it on in Settings › Notifications › Gota.',
+    sinElegir: 'Nothing was chosen. Tap the button again and choose “Allow”.',
     error: 'Couldn’t turn on notifications. Check your connection and try again.',
     apagado: 'Notifications are off.',
     destinoMalo: 'The PC address isn’t on your home network; nothing is sent, for safety.',
@@ -90,6 +94,8 @@ const TEXTOS = {
     enviando: '正在发送给电脑…',
     activos: '此 iPhone 已开启通知。',
     denegado: '权限被拒绝。请在“设置 › 通知 › Gota”中开启后重试。',
+    denegadoSinPregunta: 'iOS 没有弹出询问。如果你是从 Gota 打开此页面的，请在 Safari 中打开它，添加到主屏幕，然后从它的图标打开。如果之前选了“不允许”，请在“设置 › 通知 › Gota”中开启。',
+    sinElegir: '没有做出选择。请再次点按按钮并选择“允许”。',
     error: '无法开启通知。请检查网络后重试。',
     apagado: '通知已关闭。',
     destinoMalo: '电脑地址不在你的家庭网络中；出于安全考虑不会发送任何内容。',
@@ -122,6 +128,8 @@ const TEXTOS = {
     enviando: 'PC に送っています…',
     activos: 'この iPhone の通知はオンです。',
     denegado: '許可が拒否されています。「設定 › 通知 › Gota」でオンにして、もう一度お試しください。',
+    denegadoSinPregunta: 'iOS が確認を表示しませんでした。Gota からこのページを開いた場合は、Safari で開いてホーム画面に追加し、そのアイコンから開いてください。以前に「許可しない」を選んだ場合は、「設定 › 通知 › Gota」でオンにしてください。',
+    sinElegir: '何も選択されませんでした。もう一度ボタンをタップして「許可」を選んでください。',
     error: '通知をオンにできませんでした。接続を確認して、もう一度お試しください。',
     apagado: '通知をオフにしました。',
     destinoMalo: 'PC のアドレスが家庭内ネットワークのものではないため、安全のため何も送信しません。',
@@ -154,6 +162,8 @@ const TEXTOS = {
     enviando: 'PC로 보내는 중…',
     activos: '이 iPhone의 알림이 켜져 있습니다.',
     denegado: '권한이 거부되었습니다. 설정 › 알림 › Gota에서 켠 다음 다시 시도하세요.',
+    denegadoSinPregunta: 'iOS가 묻지 않았습니다. Gota에서 이 페이지를 열었다면 Safari에서 열고 홈 화면에 추가한 다음 그 아이콘으로 여세요. 이전에 “허용 안 함”을 선택했다면 설정 › 알림 › Gota에서 켜세요.',
+    sinElegir: '아무것도 선택하지 않았습니다. 버튼을 다시 탭하고 “허용”을 선택하세요.',
     error: '알림을 켜지 못했습니다. 연결을 확인하고 다시 시도하세요.',
     apagado: '알림이 꺼졌습니다.',
     destinoMalo: 'PC 주소가 집 네트워크의 주소가 아니어서 안전을 위해 아무것도 보내지 않습니다.',
@@ -186,6 +196,8 @@ const TEXTOS = {
     enviando: 'Enviando ao seu PC…',
     activos: 'Avisos ativados neste iPhone.',
     denegado: 'A permissão foi negada. Ative em Ajustes › Notificações › Gota e tente de novo.',
+    denegadoSinPregunta: 'O iOS não perguntou. Se você abriu esta página pelo Gota, abra-a no Safari, adicione à Tela de Início e abra pelo ícone. Se antes escolheu “Não Permitir”, ative em Ajustes › Notificações › Gota.',
+    sinElegir: 'Nada foi escolhido. Toque no botão de novo e escolha “Permitir”.',
     error: 'Não foi possível ativar os avisos. Verifique a conexão e tente de novo.',
     apagado: 'Avisos desativados.',
     destinoMalo: 'O endereço do PC não é da sua rede de casa; por segurança, nada é enviado.',
@@ -218,6 +230,8 @@ const TEXTOS = {
     enviando: 'Отправляем на компьютер…',
     activos: 'Уведомления на этом iPhone включены.',
     denegado: 'Разрешение отклонено. Включите его в Настройки › Уведомления › Gota и повторите.',
+    denegadoSinPregunta: 'iOS не спросил. Если вы открыли эту страницу из Gota, откройте её в Safari, добавьте на экран «Домой» и откройте с её значка. Если раньше вы выбрали «Не разрешать», включите в Настройки › Уведомления › Gota.',
+    sinElegir: 'Ничего не выбрано. Нажмите кнопку ещё раз и выберите «Разрешить».',
     error: 'Не удалось включить уведомления. Проверьте подключение и повторите.',
     apagado: 'Уведомления выключены.',
     destinoMalo: 'Адрес компьютера не из вашей домашней сети; из соображений безопасности ничего не отправляется.',
@@ -250,6 +264,8 @@ const TEXTOS = {
     enviando: 'Wird an deinen PC gesendet …',
     activos: 'Mitteilungen sind auf diesem iPhone aktiviert.',
     denegado: 'Die Berechtigung wurde abgelehnt. Aktiviere sie unter Einstellungen › Mitteilungen › Gota und versuche es erneut.',
+    denegadoSinPregunta: 'iOS hat nicht gefragt. Wenn du diese Seite aus Gota geöffnet hast, öffne sie in Safari, füge sie zum Home-Bildschirm hinzu und öffne sie über ihr Symbol. Wenn du vorher „Nicht erlauben“ gewählt hast, aktiviere sie unter Einstellungen › Mitteilungen › Gota.',
+    sinElegir: 'Es wurde nichts gewählt. Tippe noch einmal auf die Taste und wähle „Erlauben“.',
     error: 'Mitteilungen konnten nicht aktiviert werden. Prüfe die Verbindung und versuche es erneut.',
     apagado: 'Mitteilungen sind deaktiviert.',
     destinoMalo: 'Die PC-Adresse gehört nicht zu deinem Heimnetz; aus Sicherheitsgründen wird nichts gesendet.',
@@ -282,6 +298,8 @@ const TEXTOS = {
     enviando: 'Envoi à votre PC…',
     activos: 'Les notifications sont activées sur cet iPhone.',
     denegado: 'L’autorisation est refusée. Activez-la dans Réglages › Notifications › Gota, puis réessayez.',
+    denegadoSinPregunta: 'iOS n’a pas posé la question. Si vous avez ouvert cette page depuis Gota, ouvrez-la dans Safari, ajoutez-la à l’écran d’accueil et ouvrez-la depuis son icône. Si vous aviez choisi « Ne pas autoriser », activez-la dans Réglages › Notifications › Gota.',
+    sinElegir: 'Aucun choix n’a été fait. Touchez à nouveau le bouton et choisissez « Autoriser ».',
     error: 'Impossible d’activer les notifications. Vérifiez la connexion et réessayez.',
     apagado: 'Notifications désactivées.',
     destinoMalo: 'L’adresse du PC n’est pas sur votre réseau domestique ; par sécurité, rien n’est envoyé.',
@@ -414,8 +432,15 @@ async function activar() {
   try {
     estado(T('pidiendo'));
     // Se pide el permiso aquí, dentro del toque: iOS no lo da si no viene de un gesto.
+    const antes = Date.now();
     const permiso = await Notification.requestPermission();
-    if (permiso !== 'granted') { estado(T('denegado'), 'mal'); return; }
+    if (permiso !== 'granted') {
+      // Un «no» en el acto es que iOS no preguntó: la página se abrió dentro de otra web app (no desde su icono) o ya
+      // se había dicho que no. Si hubo pregunta, la persona tardó en contestar.
+      const sinPregunta = permiso === 'denied' && Date.now() - antes < 700;
+      estado(T(permiso === 'default' ? 'sinElegir' : sinPregunta ? 'denegadoSinPregunta' : 'denegado'), 'mal');
+      return;
+    }
     estado(T('suscribiendo'));
     const { reg, sub: previa } = await suscripcionActual();
     let sub = previa;
