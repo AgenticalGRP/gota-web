@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2018" Version="1.0.348.67" Uri="https://agenticalgrp.github.io/gota-web/descargas/Isla.appinstaller">
-  <MainPackage Name="Isla" Publisher="CN=Gota (prueba)" Version="1.0.348.67" ProcessorArchitecture="x64" Uri="https://agenticalgrp.github.io/gota-web/descargas/Isla_1.0.348.67_x64.msix" />
+<AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2018" Version="1.0.348.134" Uri="https://agenticalgrp.github.io/gota-web/descargas/Isla.appinstaller">
+  <MainPackage Name="Isla" Publisher="CN=Gota (prueba)" Version="1.0.348.134" ProcessorArchitecture="x64" Uri="https://agenticalgrp.github.io/gota-web/descargas/Isla_1.0.348.134_x64.msix" />
   <UpdateSettings>
     <OnLaunch HoursBetweenUpdateChecks="0" ShowPrompt="false" UpdateBlocksActivation="false" />
     <AutomaticBackgroundTask />
